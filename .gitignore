@@ -1,0 +1,27 @@
+# ===== Mac =====
+.DS_Store
+._*
+__MACOSX/
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+
+# ===== Windows =====
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ===== Editors =====
+.vscode/
+.idea/
+*.swp
+*~
+
+# ===== C build output =====
+*.o
+*.obj
+*.out
+a.out
+*.exe
