@@ -1,0 +1,7 @@
+normal.txt
+no_newline.txt
+
+empty.txt
+missing.txt
+windows.txt
+long_line.txt
