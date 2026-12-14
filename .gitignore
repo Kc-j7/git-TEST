@@ -25,3 +25,4 @@ $RECYCLE.BIN/
 *.out
 a.out
 *.exe
+data/
