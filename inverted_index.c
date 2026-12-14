@@ -109,4 +109,7 @@ const WORD *index_lookup(const char *word)
         }
     }
     return NULL;
+}int index_get_word_count(void)
+{
+    return wordCount;
 }
