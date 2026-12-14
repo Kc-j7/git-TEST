@@ -1,0 +1,105 @@
+#include "search.h"
+#include <ctype.h>
+#include <string.h>
+#include "search.h"
+
+#define MAX_TOKEN_LEN 64
+
+int score_document_linear(const Document *doc, const char *keys[], int num_keys)
+{
+    const char *text;
+    char token[MAX_TOKEN_LEN];
+    int points = 0;
+    size_t i = 0;
+
+    if (doc == NULL || doc->text == NULL || keys == NULL || num_keys <= 0) {
+        return 0;
+    }
+
+    text = doc->text;
+    while (text[i] != '\0') {
+        int len = 0;
+        int k;
+
+//跳过不是字母的字符
+        while (text[i] != '\0' && !isalnum((unsigned char)text[i])) {
+            i++;
+        }
+        if (text[i] == '\0') {
+            break;
+        }
+
+//提取词汇变成小写
+        while (text[i] != '\0' && isalnum((unsigned char)text[i])) {
+            if (len < MAX_TOKEN_LEN - 1) {
+                token[len] = (char)tolower((unsigned char)text[i]);
+                len++;
+            }
+            i++;
+        }
+        token[len] = '\0';
+
+//与查询词做比较命中加分
+        for (k = 0; k < num_keys; k++) {
+            if (strcmp(token, keys[k]) == 0) {
+                points++;
+                break;
+            }
+        }
+    }
+
+    return points;
+}
+
+/* 比较规则：分数高的排前面；同分时编号小的排前面 */
+static int is_before(Result a, Result b)
+{
+    if (a.score != b.score) {
+        return a.score > b.score;
+    }
+    return a.doc_id < b.doc_id;
+}
+
+/* 插入排序（Insertion Sort） */
+void sort_results(Result items[], int count)
+{
+    int i;
+
+    for (i = 1; i < count; i++) {
+        Result key = items[i];
+        int j = i - 1;
+
+        while (j >= 0 && is_before(key, items[j])) {
+            items[j + 1] = items[j];
+            j--;
+        }
+        items[j + 1] = key;
+    }
+}
+
+int search_linear(const Document list[], int num_items,
+                const char *keys[], int num_keys,
+                Result out[], int max_out)
+{
+    int hit_count = 0;
+    int i;
+
+    if (list == NULL || num_items <= 0 || keys == NULL || num_keys <= 0 ||
+        out == NULL || max_out <= 0) {
+        return 0;
+    }
+
+    for (i = 0; i < num_items; i++) {
+        int pts = score_document_linear(&list[i], keys, num_keys);
+        if (pts > 0 && hit_count < max_out) {
+            out[hit_count].doc_id = list[i].id;
+            out[hit_count].score = pts;
+            hit_count++;
+        }
+    }
+
+    sort_results(out, hit_count);
+    return hit_count;
+}
+
+
