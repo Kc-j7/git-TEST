@@ -1,4 +1,4 @@
-// ir.h -- shared header for the document search program.
+// project.h -- shared header for the document search program.
 // Every .c file starts with:  #include "ir.h"  
 
 #ifndef IR_H
