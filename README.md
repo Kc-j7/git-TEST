@@ -36,7 +36,7 @@ find data/bbcsport -name "[0-9]*.txt" | sort > manifest.txt
 Interactive program (menu):
 
 ```
-gcc -Wall -std=c99 menu.c query.c report.c ir_adapter.c bridge.c loader.c search.c inverted_index.c -o search.exe
+gcc -Wall -std=c99 menu.c query.c report.c ir_adapter.c bridge.c loader.c search.c inverted_index.c -o search_system.exe
 ```
 
 Benchmark program (linear scan vs inverted index on BBCSport):
@@ -52,7 +52,7 @@ On macOS / Linux, use `-o search.out` and `-o bench.out` instead.
 Run the program from the project folder, so that `manifest.txt` and `data/` are found:
 
 ```
-search.exe        (Windows)
+search_system.exe (Windows)
 ./search.out      (macOS / Linux)
 ```
 
