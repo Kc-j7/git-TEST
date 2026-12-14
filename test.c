@@ -1,30 +1,23 @@
-//an example test.c to test inverted index can work correctly
-
 
 #include <stdio.h>
-#include "inverted_index.h"
+#include "tokenizer.h"
 
 int main(void)
 {
-    // Initialize
-    index_init();
+    char text[] = "Hello world! I am doing the project.";
 
-    // Document 1
-    index_add_token("hello", 1);
-    index_add_token("world", 1);
-    index_add_token("hello", 1);
-    index_add_token("hello", 1);
+    char words[MAX_WORDS][MAX_WORD_LENGTH];
 
-    // Document 2
-    index_add_token("hello", 2);
-    index_add_token("project", 2);
+    int count;
 
-    // Document 3
-    index_add_token("world", 3);
-    index_add_token("project", 3);
+    count = tokenize_text(text, words);
 
-    // Display results
-    index_display();
+    printf("Total words: %d\n", count);
+
+    for (int i = 0; i < count; i++)
+    {
+        printf("%s\n", words[i]);
+    }
 
     return 0;
 }
