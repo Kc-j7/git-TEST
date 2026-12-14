@@ -1,10 +1,12 @@
+//declaration
 
+//Header Grand
 #ifndef TOKENIZER_H
 #define TOKENIZER_H
 
-#define MAX_WORDS 1000
-#define MAX_WORD_LENGTH 50
+#define MAX_WORDS 10000
+#define MAX_WORD_LENGTH 30
 
-int tokenize_text(const char text[], char words[][MAX_WORD_LENGTH]);
+int tokenize_text(const char text[], char words[][MAX_WORD_LENGTH]);  //declaration
 
-#endif
+#endif  //end of Header Grand
