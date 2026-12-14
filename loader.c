@@ -10,7 +10,7 @@
 
 
 
-int load_collection(const char *manifest_path, Document docs[], int max_docs)
+int load_documents(const char *manifest_path, Document docs[], int max_docs)
 {
     FILE *fp;
     char line[256];
@@ -65,41 +65,41 @@ char *read_file(const char *path,size_t *size_out){
     size_t got ;
     fp = fopen(path, "rb") ;
     if (fp == NULL ){
-        fprintf(stderr, "read_file:无法打开 '%s'\n" , path) ;
+        fprintf(stderr, "read_file: cannot open '%s'\n", path);
             return NULL ;
 
     }
     if (fseek(fp, 0, SEEK_END) != 0) {
-        fprintf(stderr, "read_file: 无法定位 '%s' 的末尾\n", path);
+        fprintf(stderr, "read_file: seek end failed '%s'\n", path);
         fclose(fp);
         return NULL;
     }
     length = ftell(fp);
     if (length < 0) {
-        fprintf(stderr, "read_file: 无法取得 '%s' 的大小\n", path);
+        fprintf(stderr, "read_file: ftell failed '%s'\n", path);
         fclose(fp);
         return NULL;
     }
     if (length > MAX_FILE_BYTES) {
-        fprintf(stderr, "read_file: '%s' 太大（%ld 字节，上限 %ld）\n",
+        fprintf(stderr, "read_file: '%s' too large (%ld > %ld)\n",
                 path, length, MAX_FILE_BYTES);
         fclose(fp);
         return NULL;
     }
     if (fseek(fp, 0, SEEK_SET) != 0) {
-        fprintf(stderr, "read_file: 无法回到 '%s' 的开头\n", path);
+        fprintf(stderr, "read_file: seek start failed '%s'\n", path);
         fclose(fp);
         return NULL;
     }
     data = malloc((size_t)length + 1);
     if (data == NULL) {
-        fprintf(stderr, "read_file: 内存不足，无法读取 '%s'\n", path);
+        fprintf(stderr, "read_file: out of memory '%s'\n", path);
         fclose(fp);
         return NULL;
     }
     got = fread(data, 1, (size_t)length, fp);
     if (got != (size_t)length && ferror(fp)) {
-        fprintf(stderr, "read_file: 读取 '%s' 时出错\n", path);
+        fprintf(stderr, "read_file: read error '%s'\n", path);
         free(data);
         fclose(fp);
         return NULL;

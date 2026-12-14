@@ -5,16 +5,8 @@
 #include "inverted_index.h"
 #include <time.h>
 
-
-
-
-
-
-
-
 static Result results[MAX_DOCS];
 static Document docs[MAX_DOCS];
-
 static Result idx_results[MAX_DOCS];
 
 int main(void)
@@ -42,7 +34,7 @@ clock_t t0, t1;
 double build_ms;
 int q, r;
 
-    n = load_collection("manifest.txt", docs, MAX_DOCS);
+    n = load_documents("manifest.txt", docs, MAX_DOCS);
     if (n < 0) {
         printf("Failed to load list.\n");
         return 1;
@@ -58,10 +50,6 @@ int q, r;
                      docs[results[i].doc_id].path);
 }
 
-
-
-
-
 t0 = clock();
 build_index_from_docs(docs, n);
 t1 = clock();
@@ -69,7 +57,7 @@ build_ms = (double)(t1 - t0) * 1000.0 / CLOCKS_PER_SEC;
 printf("Build index: %.2f ms (unique words: %d)\n\n",
        build_ms, index_get_word_count());
 
-/* 2. 循环测 6 类查询：线性扫描 vs 倒排索引 */
+// Benchmark 6 queries 
 printf("%-14s | %-6s | %-11s | %-11s | %s\n",
        "Category", "Hits", "Linear(ms)", "Index(ms)", "Match?");
 for (q = 0; q < 6; q++) {

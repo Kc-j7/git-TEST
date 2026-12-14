@@ -21,7 +21,7 @@ int score_document_linear(const Document *doc, const char *keys[], int num_keys)
         int len = 0;
         int k;
 
-//跳过不是字母的字符
+// skip delimiters
         while (text[i] != '\0' && !isalnum((unsigned char)text[i])) {
             i++;
         }
@@ -29,7 +29,7 @@ int score_document_linear(const Document *doc, const char *keys[], int num_keys)
             break;
         }
 
-//提取词汇变成小写
+// lowercase token
         while (text[i] != '\0' && isalnum((unsigned char)text[i])) {
             if (len < MAX_TOKEN_LEN - 1) {
                 token[len] = (char)tolower((unsigned char)text[i]);
@@ -39,7 +39,7 @@ int score_document_linear(const Document *doc, const char *keys[], int num_keys)
         }
         token[len] = '\0';
 
-//与查询词做比较命中加分
+// match query terms
         for (k = 0; k < num_keys; k++) {
             if (strcmp(token, keys[k]) == 0) {
                 points++;
@@ -51,7 +51,7 @@ int score_document_linear(const Document *doc, const char *keys[], int num_keys)
     return points;
 }
 
-/* 比较规则：分数高的排前面；同分时编号小的排前面 */
+/* higher score, lower id */
 static int is_before(Result a, Result b)
 {
     if (a.score != b.score) {
@@ -60,7 +60,7 @@ static int is_before(Result a, Result b)
     return a.doc_id < b.doc_id;
 }
 
-/* 插入排序（Insertion Sort） */
+/* insertion sort */
 void sort_results(Result items[], int count)
 {
     int i;
@@ -136,11 +136,11 @@ void build_index_from_docs(const Document docs[], int num_docs)
     }
 }
 
-/* 示例 2：查倒排索引累加得分并排序 */
+/* indexed search */
 int search_indexed(int num_items, const char *keys[], int num_keys,
                    Result out[], int max_out)
 {
-    int scores[MAX_DOCS] = {0};   /* 用下标表示编号，记录每篇累计得分 */
+    int scores[MAX_DOCS] = {0};   /* doc score map */
     int hit_count = 0;
     int k, d;
 
@@ -154,7 +154,7 @@ int search_indexed(int num_items, const char *keys[], int num_keys,
         int j;
 
         if (entry == NULL) {
-            continue;   /* 查询词不在索引中：不加分 */
+            continue;   /* not found */
         }
         for (j = 0; j < entry->docCount; j++) {
             int id = entry->docIDs[j];

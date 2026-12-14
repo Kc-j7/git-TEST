@@ -12,6 +12,6 @@ typedef struct {
 } Document;
 
 
-int load_collection(const char *manifest_path, Document docs[], int max_docs);
+int load_documents(const char *manifest_path, Document docs[], int max_docs);
 
 #endif
