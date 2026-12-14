@@ -1,7 +1,7 @@
 #include "search.h"
 #include <ctype.h>
 #include <string.h>
-#include "search.h"
+#include "inverted_index.h"
 
 #define MAX_TOKEN_LEN 64
 
@@ -102,4 +102,77 @@ int search_linear(const Document list[], int num_items,
     return hit_count;
 }
 
+void build_index_from_docs(const Document docs[], int num_docs)
+{
+    int i;
+    index_init();
+
+    for (i = 0; i < num_docs; i++) {
+        const char *text = docs[i].text;
+        char token[MAX_TOKEN_LEN];
+        size_t pos = 0;
+
+        if (text == NULL) {
+            continue;
+        }
+        while (text[pos] != '\0') {
+            int len = 0;
+            while (text[pos] != '\0' && !isalnum((unsigned char)text[pos])) {
+                pos++;
+            }
+            if (text[pos] == '\0') {
+                break;
+            }
+            while (text[pos] != '\0' && isalnum((unsigned char)text[pos])) {
+                if (len < MAX_TOKEN_LEN - 1) {
+                    token[len] = (char)tolower((unsigned char)text[pos]);
+                    len++;
+                }
+                pos++;
+            }
+            token[len] = '\0';
+            index_add_token(token, docs[i].id);
+        }
+    }
+}
+
+/* 示例 2：查倒排索引累加得分并排序 */
+int search_indexed(int num_items, const char *keys[], int num_keys,
+                   Result out[], int max_out)
+{
+    int scores[MAX_DOCS] = {0};   /* 用下标表示编号，记录每篇累计得分 */
+    int hit_count = 0;
+    int k, d;
+
+    if (num_items <= 0 || num_items > MAX_DOCS || keys == NULL ||
+        num_keys <= 0 || out == NULL || max_out <= 0) {
+        return 0;
+    }
+
+    for (k = 0; k < num_keys; k++) {
+        const WORD *entry = index_lookup(keys[k]);
+        int j;
+
+        if (entry == NULL) {
+            continue;   /* 查询词不在索引中：不加分 */
+        }
+        for (j = 0; j < entry->docCount; j++) {
+            int id = entry->docIDs[j];
+            if (id >= 0 && id < num_items) {
+                scores[id] += entry->frequency[j];
+            }
+        }
+    }
+
+    for (d = 0; d < num_items; d++) {
+        if (scores[d] > 0 && hit_count < max_out) {
+            out[hit_count].doc_id = d;
+            out[hit_count].score = scores[d];
+            hit_count++;
+        }
+    }
+
+   sort_results(out, hit_count);
+    return hit_count;
+}
 

@@ -4,9 +4,10 @@
 #ifndef INVERTED_INDEX_H  
 #define INVERTED_INDEX_H  
 
-#define MAX_WORDS 20000  
-#define MAX_DOCS 100  
-#define WORD_LENGTH 30  
+#define MAX_WORDS 20000 
+#define MAX_DOCS 800  
+#define WORD_LENGTH 64 
+
 
 typedef struct  //rename
 {
@@ -20,5 +21,8 @@ typedef struct  //rename
 void index_init(void);  //initialization
 void index_add_token(const char word[], int docID);  //update
 void index_display(void);  //show the result
+
+const WORD *index_lookup(const char *word);
+int index_get_word_count(void);
 
 #endif  //end of Header Grand

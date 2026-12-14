@@ -20,6 +20,10 @@ void index_add_token(const char word[], int docID)  //receive word
     int found = 0;
 
     //find the word
+    if (word == NULL || strlen(word) == 0)  //avoid empty word
+    {
+        return;
+    }   
     for (i = 0; i < wordCount; i++)
     {
         if (strcmp(invertedIndex[i].word, word) == 0)  //compare same or not
@@ -92,4 +96,17 @@ void index_display(void)
                    invertedIndex[i].frequency[j]);
         }
     }
+}
+const WORD *index_lookup(const char *word)
+{
+    int i;
+    if (word == NULL) {
+        return NULL;
+    }
+    for (i = 0; i < wordCount; i++) {
+        if (strcmp(invertedIndex[i].word, word) == 0) {
+            return &invertedIndex[i];
+        }
+    }
+    return NULL;
 }
