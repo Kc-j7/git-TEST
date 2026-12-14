@@ -7,7 +7,7 @@ static char *read_file(const char *path,size_t *size_out){
     long length ;
     char *data ;
     size_t got ;
-    fp = fopen(path, "rd") ;
+    fp = fopen(path, "rb") ;
     if (fp == NULL ){
         fprintf(stderr, "read_file:无法打开 '%s'\n" , path) ;
             return NULL ;
